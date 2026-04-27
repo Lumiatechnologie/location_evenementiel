@@ -5,58 +5,73 @@ $phoneClean = $site['phone_clean'] ?? preg_replace('/\s+/', '', $site['phone']);
 </main>
 
 <footer class="site-footer">
-    <div class="container footer-grid">
-        <div class="footer-brand">
-            <div class="brand">
-                <span class="brand-mark" aria-hidden="true">L</span>
-                <span class="brand-text">
+    <div class="footer-newsletter">
+        <div class="container newsletter-grid">
+            <div class="newsletter-text">
+                <h3>Restez à l'écoute.</h3>
+                <p>Inscrivez-vous pour recevoir nos dernières réalisations.</p>
+            </div>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Votre email" aria-label="Email">
+                <button type="submit" class="btn btn-primary">S'inscrire</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="container footer-main">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="brand">
+                    <span class="brand-mark">L</span>
                     <span class="brand-name"><?= e($site['name']) ?></span>
-                    <span class="brand-tag">Location de matériel événementiel</span>
-                </span>
+                </div>
+                <p class="footer-desc">
+                    Expert en location de matériel pour événements professionnels au Maroc.
+                </p>
+                <div class="social-links">
+                    <a href="<?= e($site['social']['facebook']) ?>"><i class="lucide lucide-facebook"></i></a>
+                    <a href="<?= e($site['social']['instagram']) ?>"><i class="lucide lucide-instagram"></i></a>
+                    <a href="<?= e($site['social']['whatsapp']) ?>"><i class="lucide lucide-message-circle"></i></a>
+                </div>
             </div>
-            <p class="footer-about">
-                Spécialiste de la location de meubles de bureau, matériel informatique
-                et sonorisation pour vos événements professionnels au Maroc.
-            </p>
-            <div class="socials">
-                <a href="<?= e($site['social']['facebook']) ?>"  aria-label="Facebook"  rel="noopener"><i class="lucide lucide-facebook"></i></a>
-                <a href="<?= e($site['social']['instagram']) ?>" aria-label="Instagram" rel="noopener"><i class="lucide lucide-instagram"></i></a>
-                <a href="<?= e($site['social']['whatsapp']) ?>"  aria-label="WhatsApp"  rel="noopener"><i class="lucide lucide-message-circle"></i></a>
+
+            <div class="footer-nav">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="<?= e(url('/')) ?>">Accueil</a></li>
+                    <li><a href="<?= e(url('/realisations')) ?>">Réalisations</a></li>
+                    <li><a href="<?= e(url('/blog')) ?>">Blog</a></li>
+                    <li><a href="<?= e(url('/contact')) ?>">Contact</a></li>
+                </ul>
             </div>
-        </div>
 
-        <div class="footer-col">
-            <h4>Navigation</h4>
-            <ul>
-                <li><a href="<?= e(url('/')) ?>">Accueil</a></li>
-                <li><a href="<?= e(url('/a-propos-de-nous')) ?>">À propos de nous</a></li>
-                <li><a href="<?= e(url('/contact')) ?>">Contact</a></li>
-            </ul>
-        </div>
+            <div class="footer-nav">
+                <h4>Catalogue</h4>
+                <ul>
+                    <li><a href="<?= e(url('/meuble-de-bureau')) ?>">Mobilier</a></li>
+                    <li><a href="<?= e(url('/informatique')) ?>">Informatique</a></li>
+                    <li><a href="<?= e(url('/sonorisation')) ?>">Sonorisation</a></li>
+                </ul>
+            </div>
 
-        <div class="footer-col">
-            <h4>Catalogue</h4>
-            <ul>
-                <li><a href="<?= e(url('/meuble-de-bureau')) ?>">Meuble de bureau</a></li>
-                <li><a href="<?= e(url('/informatique')) ?>">Informatique</a></li>
-                <li><a href="<?= e(url('/sonorisation')) ?>">Sonorisation</a></li>
-            </ul>
-        </div>
-
-        <div class="footer-col">
-            <h4>Contact</h4>
-            <ul class="contact-list">
-                <li><i class="lucide lucide-map-pin"></i> <?= e($site['address']) ?></li>
-                <li><i class="lucide lucide-phone"></i>   <a href="tel:<?= e($phoneClean) ?>"><?= e($site['phone']) ?></a></li>
-                <li><i class="lucide lucide-mail"></i>    <a href="mailto:<?= e($site['email']) ?>"><?= e($site['email']) ?></a></li>
-            </ul>
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <p><?= e($site['address']) ?></p>
+                <a href="tel:<?= e($phoneClean) ?>" class="footer-phone"><?= e($site['phone']) ?></a>
+                <a href="mailto:<?= e($site['email']) ?>" class="footer-email"><?= e($site['email']) ?></a>
+            </div>
         </div>
     </div>
 
     <div class="footer-bottom">
         <div class="container">
-            <p>© <?= date('Y') ?> <?= e($site['name']) ?>. Tous droits réservés.</p>
-            <p class="footer-credits">Architecture MVC · PHP natif · Singleton DB</p>
+            <div class="bottom-flex">
+                <p>© <?= date('Y') ?> <?= e($site['name']) ?> | Tous droits réservés.</p>
+                <div class="legal-links">
+                    <a href="#">Mentions Légales</a>
+                    <a href="#">Confidentialité</a>
+                </div>
+            </div>
         </div>
     </div>
 </footer>

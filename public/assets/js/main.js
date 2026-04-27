@@ -67,24 +67,30 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    /* ---------- Mobile nav toggle ---------- */
-    const toggle = document.getElementById('navToggle');
-    const nav    = document.getElementById('primaryNav');
-    if (toggle && nav) {
-        toggle.addEventListener('click', () => {
-            const open = nav.classList.toggle('is-open');
-            toggle.classList.toggle('is-open', open);
-            toggle.setAttribute('aria-expanded', String(open));
-            document.body.style.overflow = open ? 'hidden' : '';
-        });
-        nav.querySelectorAll('a').forEach(a =>
-            a.addEventListener('click', () => {
-                nav.classList.remove('is-open');
-                toggle.classList.remove('is-open');
-                toggle.setAttribute('aria-expanded', 'false');
+    /* ---------- Mobile Navigation (Ultra-Robust) ---------- */
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('nav-links');
+
+    if (hamburger && navLinks) {
+        console.log('Mobile Nav Initialized');
+        // alert('JS Ready - Menu should work'); // Décommenter pour un test visuel brutal
+        hamburger.onclick = () => {
+            const isOpen = navLinks.classList.toggle('show-menu');
+            console.log('Menu Toggle:', isOpen);
+            
+            // Force state via body class for easier CSS targeting
+            document.body.classList.toggle('mobile-menu-active', isOpen);
+            document.body.style.overflow = isOpen ? 'hidden' : '';
+        };
+
+        // Close on link click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.onclick = () => {
+                navLinks.classList.remove('show-menu');
+                document.body.classList.remove('mobile-menu-active');
                 document.body.style.overflow = '';
-            })
-        );
+            };
+        });
     }
 
     /* ---------- Reveal on scroll ---------- */
